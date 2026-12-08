@@ -148,10 +148,14 @@ DRAFT → PENDING_APPROVAL → SCHEDULED → PUBLISHED
 Content types: a standard post (several media make a carousel), reel, story,
 video. Video posts can set a custom thumbnail or a cover frame.
 
-AI label: a post can ask for the network's own "made with AI" label. Today
-Nimply sends it on YouTube and TikTok (video) only. For Instagram, Facebook
-and Threads the person ticks the label in that network's app; do not promise
-otherwise.
+AI label: a post can ask for the network's own "made with AI" label (the
+"Made with AI" switch in the composer, `aiGenerated` in the API). Nimply sends
+it on YouTube, TikTok (video), Instagram (posts, reels, carousels; not
+stories) and Threads when publishing. On Facebook it is added right after a
+text or multi-photo post goes live; single photos, videos, reels and stories
+on Facebook cannot take it, so the person adds it in Facebook if needed. If a
+network refuses the label, the post still publishes and the author gets a
+warning.
 
 ## Webhooks
 

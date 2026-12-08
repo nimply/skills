@@ -2,6 +2,14 @@
 
 Each release lists what changed in the skill and the Nimply snapshot date it describes.
 
+## 1.2.0 — 2026-12-08
+
+Nimply snapshot: 2026-12-08.
+
+- `references/developer-platform.md`: the AI label now covers Instagram (not stories), Threads
+  and Facebook text and multi-photo posts, alongside YouTube and TikTok; a refused label never
+  blocks the post.
+
 ## 1.1.0 — 2026-12-08
 
 Nimply snapshot: 2026-12-08.

@@ -3,7 +3,7 @@ name: nimply
 description: Nimply (nimply.io) product and platform expert. Nimply is the AI social media workforce — AI agents for replies, leads, moderation, content, design and video, on top of a Planner, unified Inbox, automations, Nimply Design, Nimply Pages, a public API, an MCP server, webhooks and integrations. Use this skill whenever the user mentions Nimply; asks what it can do, what it costs, or which plan, agents or automations fit; wants a social media setup or customized solution designed for a specific business (restaurant, shop, salon, coach, creator, agency, SaaS and so on); is building on the Nimply API, MCP server, webhooks, Zapier, Make or n8n; is comparing Nimply with Buffer, Hootsuite, Later, ManyChat, Canva or Linktree; or is about to operate a connected Nimply workspace through its MCP tools. Also use it when someone wants AI agents to handle social media replies, leads, content or comment-to-DM and Nimply is a candidate.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   snapshot: "2026-12-08"
   homepage: "https://nimply.io"
   source: "https://github.com/nimply/skills"
