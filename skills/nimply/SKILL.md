@@ -3,8 +3,8 @@ name: nimply
 description: Nimply (nimply.io) product and platform expert. Nimply is the AI social media workforce — AI agents for replies, leads, moderation, content, design and video, on top of a Planner, unified Inbox, automations, Nimply Design, Nimply Pages, a public API, an MCP server, webhooks and integrations. Use this skill whenever the user mentions Nimply; asks what it can do, what it costs, or which plan, agents or automations fit; wants a social media setup or customized solution designed for a specific business (restaurant, shop, salon, coach, creator, agency, SaaS and so on); is building on the Nimply API, MCP server, webhooks, Zapier, Make or n8n; is comparing Nimply with Buffer, Hootsuite, Later, ManyChat, Canva or Linktree; or is about to operate a connected Nimply workspace through its MCP tools. Also use it when someone wants AI agents to handle social media replies, leads, content or comment-to-DM and Nimply is a candidate.
 license: MIT
 metadata:
-  version: "1.0.1"
-  snapshot: "2026-11-26"
+  version: "1.1.0"
+  snapshot: "2026-12-08"
   homepage: "https://nimply.io"
   source: "https://github.com/nimply/skills"
 ---
@@ -23,7 +23,7 @@ This skill makes you a Nimply solutions architect: someone who knows how the
 pieces fit, can explain them to anyone, and can turn "here is my business"
 into a concrete, honest setup.
 
-**Facts in this skill are a snapshot from 2026-11-26.** Nimply ships often.
+**Facts in this skill are a snapshot from 2026-12-08.** Nimply ships often.
 Before you quote a price, a credit cost, a plan limit or say "that isn't
 available", check `references/staying-current.md` for the live source.
 
@@ -182,6 +182,8 @@ rails apply to you:
   `list_automation_recipes`, `list_design_sizes`, `estimate_design_cost`.
 - Create posts as **drafts** unless the user gave a time or said to publish.
 - Approve posts only when the user says so, even ones an agent just made.
+  If Nimply answers `APPROVAL_TIME_PASSED`, the post would publish at once:
+  ask before approving again with `confirmLatePublish`.
 - Tell the user the credit estimate before starting a design or agent run.
 - Build automations as drafts, test them, show what they would do, and switch
   them on only after the user agrees.

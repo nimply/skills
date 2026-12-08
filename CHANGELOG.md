@@ -2,6 +2,18 @@
 
 Each release lists what changed in the skill and the Nimply snapshot date it describes.
 
+## 1.1.0 — 2026-12-08
+
+Nimply snapshot: 2026-12-08.
+
+- `references/developer-platform.md`: idea cards (`ideas:read`, MCP `list_ideas` / `get_idea`);
+  a `client` tag on posts; proposing the publish time when requesting approval; the latest
+  approval decision and note on each post; late approvals refused with
+  `APPROVAL_TIME_PASSED` until confirmed; views in post analytics; waiting for an agent's
+  next run; the AI label (YouTube and TikTok only); publish-now counts toward the monthly
+  published posts.
+- `SKILL.md`: operating rule for late approvals.
+
 ## 1.0.1 — 2026-11-27
 
 Nimply snapshot: 2026-11-26 (unchanged).

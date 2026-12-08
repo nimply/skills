@@ -1,6 +1,6 @@
 # Nimply developer platform
 
-Snapshot: 2026-11-26. For exact parameters and schemas, read the live docs
+Snapshot: 2026-12-08. For exact parameters and schemas, read the live docs
 (see "Reading the live docs" at the end). This file is the map: what exists,
 what it is for, and where the edges are.
 
@@ -59,15 +59,16 @@ Resource areas:
 |---|---|
 | Workspace | Read the workspace and the permissions the credential has |
 | Channels | List connected accounts, their health and posting schedule |
-| Posts | Create, read, update, schedule, unschedule, publish, delete; bulk create up to 50; platform-specific create for YouTube, TikTok, Pinterest, LinkedIn |
-| Approvals | Request approval, approve, reject with a note |
+| Posts | Create, read, update, schedule, unschedule, publish, delete; bulk create up to 50; platform-specific create for YouTube, TikTok, Pinterest, LinkedIn; tag posts with the app that made them and list by that tag |
+| Approvals | Request approval (optionally proposing the publish time), approve, reject with a note; read the latest decision and note on each post |
 | Media | Import from a public URL, or upload a file directly; list and delete |
-| Analytics | Workspace, channel and post metrics for a date range |
+| Analytics | Workspace, channel and post metrics for a date range, including views on Facebook, Instagram, Threads, TikTok and YouTube |
 | Webhooks | Manage endpoints and send a test event |
 | Link pages | List pages, add and update blocks, publish |
 | Designs | Generate a design from a brief, turn an image into editable layers, follow the job, estimate cost |
 | Brand kits | Create, fill from a website or several sources, teach a look from examples |
-| Agents | Browse templates, hire, change, pause, remove, run, follow runs |
+| Agents | Browse templates, hire, change, pause, remove, run, follow runs, wait for the next run |
+| Ideas | Read idea cards from the Ideas boards, including the ones agents such as Trend Scout write |
 | Automations | Browse recipes and step types, build, test, switch on or off, run |
 
 Channels are connected in the Nimply app, not through the API. An integration
@@ -101,6 +102,7 @@ Permissions (scopes). New keys are read-only until write scopes are added:
 | `posts:publish` | Schedule and publish |
 | `media:read` / `media:write` | Read / upload and delete media |
 | `analytics:read` | Read metrics |
+| `ideas:read` | Read idea cards |
 | `webhooks:manage` | Manage webhook endpoints |
 | `links:read` / `links:write` | Read / edit and publish link pages |
 | `designs:read` / `designs:write` | Read designs and kits / start design jobs (uses AI credits) |
@@ -129,8 +131,15 @@ DRAFT → PENDING_APPROVAL → SCHEDULED → PUBLISHED
 ```
 
 - Approving a post that has a future time schedules it; without a time it
-  returns to draft.
-- "Publish now" passes through SCHEDULED. Publishing is asynchronous: poll the
+  returns to draft. When the time has already passed, approval is refused
+  with `APPROVAL_TIME_PASSED` because it would publish at once; the caller
+  confirms with `confirmLatePublish` to go ahead. This matches the app, which
+  warns the reviewer first.
+- A request for approval can carry the proposed publish time; approving then
+  schedules the post for it. Each post shows its latest approval state, the
+  reviewer's note and first name.
+- "Publish now" passes through SCHEDULED and counts toward the plan's monthly
+  published posts, as in the app. Publishing is asynchronous: poll the
   post, or better, listen for the `post.published` / `post.failed` webhook.
 - A published post cannot be edited or deleted through the API (Telegram is
   the exception).
@@ -138,6 +147,11 @@ DRAFT → PENDING_APPROVAL → SCHEDULED → PUBLISHED
 
 Content types: a standard post (several media make a carousel), reel, story,
 video. Video posts can set a custom thumbnail or a cover frame.
+
+AI label: a post can ask for the network's own "made with AI" label. Today
+Nimply sends it on YouTube and TikTok (video) only. For Instagram, Facebook
+and Threads the person ticks the label in that network's app; do not promise
+otherwise.
 
 ## Webhooks
 
@@ -201,7 +215,7 @@ client supports connectors, or with an API key header in config-file clients.
 
 Tool groups: channels, posts and platform-specific posting, media, approvals,
 analytics, link pages, designs, brand kits and learned brand look, agents,
-automations.
+idea cards, automations.
 
 Supported clients with a setup guide each: claude.ai, Claude Desktop, Claude
 Code, ChatGPT, Grok, Perplexity, Cursor, VS Code, Windsurf, Codex CLI, Gemini
@@ -225,7 +239,9 @@ Behaviour to expect and to respect when operating it:
 
 - Nimply receives the tool calls, never the conversation.
 - Create posts as drafts unless the user gave a time or said to publish.
-- Approve a post only when the user says so.
+- Approve a post only when the user says so. If approval is refused because
+  the time has passed, tell the user it would publish right away and confirm
+  only if they agree.
 - Design and agent jobs are asynchronous: start, poll, then show the preview
   and the edit link.
 - Check the estimated credits before starting a design and tell the user.
@@ -274,7 +290,8 @@ them.
   machine-readable `code`. Useful ones: `MISSING_FIELDS` (ask the user and
   resend), `SET_IN_APP` (comes with a link to the right app screen),
   `INSUFFICIENT_CREDITS` (402, says how many are needed and available),
-  `PAID_PLAN_REQUIRED`, `INSUFFICIENT_ROLE`.
+  `PAID_PLAN_REQUIRED`, `INSUFFICIENT_ROLE`, `APPROVAL_TIME_PASSED` (confirm
+  before approving a post whose time has gone).
 - A resource in another workspace returns 404, not 403.
 - Requests are rate-limited per key per minute. Read the `X-RateLimit-*`
   headers and honour `Retry-After` on a 429 instead of hard-coding a number.
