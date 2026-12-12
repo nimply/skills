@@ -1,6 +1,6 @@
 # Nimply automations
 
-Snapshot: 2026-11-26. When the Nimply MCP server is connected,
+Snapshot: 2026-12-12. When the Nimply MCP server is connected,
 `list_automation_recipes` and `list_automation_step_types` are the source of
 truth; prefer them over this file.
 
@@ -108,6 +108,13 @@ Facts to state correctly:
 - It sends messages to customers with no human check, so it is switched on in
   the Nimply app, by an owner or admin. An assistant can build and test it but
   cannot switch it on.
+- Once one is on, an assistant can add a keyword rule for a new video to it
+  (MCP `find_comment_dm_automations` → `add_comment_dm_rule`), as long as it
+  already watches that video's account; the rule works at once, or as soon as
+  a scheduled video is published. When none watches the account,
+  `create_comment_dm_automation` makes a new one as a draft that the user
+  switches on in the app. Ask the user for the keyword, the DM text and the
+  link first.
 
 Good fits: giveaways, "comment LINK for the recipe", lead magnets, menus,
 price lists, booking links. Pair it with a Nimply Page or the Lead Magnet
@@ -166,7 +173,9 @@ run now (schedule and manual triggers), read runs, delete.
 Refused, with a pointer to the app (`SET_IN_APP`):
 
 - Switching on anything that messages customers without a human check:
-  Comment-to-DM and inbox replies.
+  Comment-to-DM and inbox replies. (Adding a video's keyword rule to a
+  Comment-to-DM automation that is already on, and that already watches the
+  video's account, is allowed.)
 - Everywhere copies that publish without approval.
 
 Never available outside the app: calling outside URLs, stored secrets,

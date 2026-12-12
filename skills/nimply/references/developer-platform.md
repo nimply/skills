@@ -69,7 +69,7 @@ Resource areas:
 | Brand kits | Create, fill from a website or several sources, teach a look from examples |
 | Agents | Browse templates, hire, change, pause, remove, run, follow runs, wait for the next run |
 | Ideas | Read idea cards from the Ideas boards, including the ones agents such as Trend Scout write |
-| Automations | Browse recipes and step types, build, test, switch on or off, run |
+| Automations | Browse recipes and step types, build, test, switch on or off, run; add a new video to a Comment-to-DM automation |
 
 Channels are connected in the Nimply app, not through the API. An integration
 needs the user to have connected at least one account first.

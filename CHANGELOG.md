@@ -2,6 +2,16 @@
 
 Each release lists what changed in the skill and the Nimply snapshot date it describes.
 
+## 1.3.0 — 2026-12-12
+
+Nimply snapshot: 2026-12-12.
+
+- `references/automations.md`: an assistant can add a keyword rule for a new video to a
+  Comment-to-DM automation that is already on and already watches the video's account
+  (`find_comment_dm_automations`, `add_comment_dm_rule`), or create a new one as a draft the
+  user switches on in the app (`create_comment_dm_automation`).
+- `references/developer-platform.md`: the same, in the capability table.
+
 ## 1.2.0 — 2026-12-08
 
 Nimply snapshot: 2026-12-08.
