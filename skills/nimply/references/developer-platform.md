@@ -64,7 +64,7 @@ Resource areas:
 | Media | Import from a public URL, or upload a file directly; list and delete |
 | Analytics | Workspace, channel and post metrics for a date range, including views on Facebook, Instagram, Threads, TikTok and YouTube |
 | Webhooks | Manage endpoints and send a test event |
-| Link pages | List pages, add and update blocks, publish |
+| Link pages | List pages, add and update blocks, publish; guide pages (recipes, checklists, downloads at nimply.link/<handle>/guides/<slug>) |
 | Designs | Generate a design from a brief, turn an image into editable layers, follow the job, estimate cost |
 | Brand kits | Create, fill from a website or several sources, teach a look from examples |
 | Agents | Browse templates, hire, change, pause, remove, run, follow runs, wait for the next run |

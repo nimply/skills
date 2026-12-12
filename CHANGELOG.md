@@ -2,6 +2,15 @@
 
 Each release lists what changed in the skill and the Nimply snapshot date it describes.
 
+## 1.4.0 — 2026-12-13
+
+Nimply snapshot: 2026-12-13.
+
+- Guide pages on Nimply Pages (`nimply.link/<handle>/guides/<slug>`, Free 3 published, Creator
+  50, Growth 150, Agency 500) and sending one in comment-to-DM with `guideId`; MCP
+  `list_guide_pages`, `create_guide_page`, `update_guide_page`, `publish_guide_page`,
+  `unpublish_guide_page`.
+
 ## 1.3.0 — 2026-12-12
 
 Nimply snapshot: 2026-12-12.

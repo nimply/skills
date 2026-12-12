@@ -115,6 +115,10 @@ Facts to state correctly:
   `create_comment_dm_automation` makes a new one as a draft that the user
   switches on in the app. Ask the user for the keyword, the DM text and the
   link first.
+- No website for the link? Make a guide page on their Nimply Page
+  (`create_guide_page` → show the draft → `publish_guide_page` after they
+  agree) and send it with `guideId` instead of a link. A guide can ask for an
+  email first (lead in People), only if the user wants it.
 
 Good fits: giveaways, "comment LINK for the recipe", lead magnets, menus,
 price lists, booking links. Pair it with a Nimply Page or the Lead Magnet
