@@ -118,7 +118,10 @@ Facts to state correctly:
 - No website for the link? Make a guide page on their Nimply Page
   (`create_guide_page` → show the draft → `publish_guide_page` after they
   agree) and send it with `guideId` instead of a link. A guide can ask for an
-  email first (lead in People), only if the user wants it.
+  email first (lead in People), only if the user wants it. Guides can hold
+  CODE blocks (commands shown as text, never run) and show Continue in
+  ChatGPT / Claude buttons by default. Downloads must link to a file hosted
+  elsewhere: Nimply does not host uploads.
 
 Good fits: giveaways, "comment LINK for the recipe", lead magnets, menus,
 price lists, booking links. Pair it with a Nimply Page or the Lead Magnet
