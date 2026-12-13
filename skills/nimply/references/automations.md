@@ -122,6 +122,17 @@ Facts to state correctly:
   CODE blocks (commands shown as text, never run) and show Continue in
   ChatGPT / Claude buttons by default. Downloads must link to a file hosted
   elsewhere: Nimply does not host uploads.
+- Same video on **YouTube, TikTok, Threads, X or LinkedIn**? Those can't DM,
+  so put the same link in that post's **first comment** (`firstComment` on
+  `create_youtube_video` / `create_tiktok_post` / `create_post`, or
+  `update_post` before it goes live). The account posts it once, a few
+  seconds after the video is live; nobody gets an automatic reply.
+  `find_comment_dm_automations` and `add_comment_dm_rule` list those posts
+  as `otherPostsOfThisVideo` with a ready `suggestedText`. Captions there
+  should say "link in the first comment", not "comment and I'll send it".
+  Links in YouTube Shorts and TikTok comments aren't clickable, so keep the
+  address short. No network lets apps pin a comment: tell the user to pin
+  it. A post that is already live can't get one from Nimply.
 
 Good fits: giveaways, "comment LINK for the recipe", lead magnets, menus,
 price lists, booking links. Pair it with a Nimply Page or the Lead Magnet

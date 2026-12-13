@@ -2,6 +2,16 @@
 
 Each release lists what changed in the skill and the Nimply snapshot date it describes.
 
+## 1.5.0 — 2026-12-13
+
+Nimply snapshot: 2026-12-13.
+
+- First comment on posts (`firstComment`, Instagram, Facebook Pages, YouTube, LinkedIn Pages,
+  Threads, X, TikTok; not stories; apps can't pin it).
+- `references/automations.md`: for a "comment and get the link" video, Comment-to-DM on
+  Instagram/Facebook and the same link as the first comment on YouTube/TikTok/Threads/X/LinkedIn
+  (`otherPostsOfThisVideo`, `next: "first_comment"`).
+
 ## 1.4.0 — 2026-12-13
 
 Nimply snapshot: 2026-12-13.
