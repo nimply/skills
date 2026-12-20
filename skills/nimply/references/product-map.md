@@ -1,6 +1,6 @@
 # Nimply product map
 
-Snapshot: 2026-11-26.
+Snapshot: 2026-12-20.
 
 ## Contents
 
@@ -47,7 +47,7 @@ word.
 
 | Network | Publish | Inbox | Comment-to-DM | Analytics |
 |---|---|---|---|---|
-| **Instagram** (Business or Creator accounts) | Posts, carousels, Reels, Stories | DMs, comments, mentions | Yes | Yes |
+| **Instagram** (Business or Creator accounts) | Posts, carousels, Reels (also as trial reels), Stories | DMs, comments, mentions | Yes | Yes |
 | **Facebook Pages** | Posts, Reels, Stories | DMs, comments, mentions | Yes | Yes |
 | **TikTok** | Video, photo carousels | Comments only | No | Yes |
 | **YouTube** | Videos and Shorts, with title, tags, privacy, custom thumbnail | Comments | No | Yes |

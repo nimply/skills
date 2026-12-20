@@ -1,6 +1,6 @@
 # Nimply developer platform
 
-Snapshot: 2026-12-08. For exact parameters and schemas, read the live docs
+Snapshot: 2026-12-20. For exact parameters and schemas, read the live docs
 (see "Reading the live docs" at the end). This file is the map: what exists,
 what it is for, and where the edges are.
 
@@ -147,6 +147,14 @@ DRAFT → PENDING_APPROVAL → SCHEDULED → PUBLISHED
 
 Content types: a standard post (several media make a carousel), reel, story,
 video. Video posts can set a custom thumbnail or a cover frame.
+
+Trial reels (Instagram): a reel can go out as a trial, shown only to people who
+do not follow the account ("Trial reel" in the composer, `trialReel` in the API
+and in `create_post`). `manual`: the person shares it with followers in the
+Instagram app. `auto`: Instagram shares it if it does well. It needs one video
+and a public account with enough followers, takes no collaborators, and cannot
+be changed after posting. Nimply cannot share a trial with followers later. If
+Instagram refuses the trial, the post fails rather than going to followers.
 
 AI label: a post can ask for the network's own "made with AI" label (the
 "Made with AI" switch in the composer, `aiGenerated` in the API). Nimply sends

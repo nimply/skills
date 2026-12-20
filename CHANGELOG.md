@@ -2,6 +2,12 @@
 
 Each release lists what changed in the skill and the Nimply snapshot date it describes.
 
+## 1.6.0 — 2026-12-20
+
+Nimply snapshot: 2026-12-20.
+
+- Instagram trial reels: what they are, the two choices, and their limits.
+
 ## 1.5.0 — 2026-12-13
 
 Nimply snapshot: 2026-12-13.
